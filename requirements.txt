@@ -1,0 +1,28 @@
+
+# FastAPI core
+fastapi==0.115.2
+
+# ASGI server (for running FastAPI)
+uvicorn[standard]==0.32.0
+
+# SQLAlchemy ORM
+SQLAlchemy==2.0.36
+
+# PostgreSQL database driver
+psycopg2-binary==2.9.10
+
+# Alembic (for database migrations)
+alembic==1.14.0
+
+# Pydantic (data validation for FastAPI)
+pydantic==2.9.2
+pydantic-core==2.23.4
+
+# Environment variable management (optional but recommended)
+python-dotenv==1.0.1
+
+python-jose[cryptography] #new for auth
+
+passlib[bcrypt]
+
+python-multipart
