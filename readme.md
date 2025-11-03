@@ -1,18 +1,18 @@
 # Simple E-Commerce API
 
-A basic e-commerce backend built with **FastAPI**, **SQLAlchemy**, and **JWT authentication**.
+A basic e-commerce backend built with **FastAPI**, **SQLAlchemy**, and **JWT authentication**. with Admin integration
 
 ---
 
 ## Features
 
-- User registration and login with JWT
+- User/Admin registration and login with JWT
 - CRUD operations for:
   - Users
   - Products
   - Categories
   - Carts and Cart Items
-  - Orders
+  - Orders and Order_items
 - Authentication-protected routes using JWT
 - Passwords hashed securely using `pbkdf2_sha256`
 
@@ -61,39 +61,51 @@ password: your password
 
 ### Users
 
-Get all users: GET /users/ (Protected)
+Get all users: GET /users/ (Protected-Admin access)
 
-Create user: POST /users/ (Protected)
+Create user: POST /users/ (Protected-Admin access)
 
-Delete user: DELETE /users/{user_id} (Protected)
+Delete user: DELETE /users/{user_id} (Protected-Admin access)
 
 ### Products
 
-Get all products: GET /products/ (Protected)
+Get all products: GET /products/ (all user/admin)
 
-Create product: POST /products/ (Protected)
+Create product: POST /products/ (Protected-only admin)
+
+Delete product by admin
 
 ### Categories
 
-Get all categories: GET /categories/ (Protected)
+Get all categories: GET /categories/ (all user/admin)
 
-Create category: POST /categories/ (Protected)
+Create category: POST /categories/ (Protected-only admin)
+
+Delete category by admin
 
 ### Carts
 
-Get all carts: GET /carts/ (Protected)
+Get all carts: GET /carts/ (Protected-by user_id)
 
-Create cart: POST /carts/ (Protected)
+Create cart: POST /carts/ (all)
 
-Add item to cart: POST /carts/items/ (Protected)
+Delete active cart for the particular user
 
-Get items in cart: GET /carts/{cart_id}/items (Protected)
+Add item to cart: POST /carts/items/ (Protected-by user_id)
+
+Get items in cart: GET /carts/{cart_id}/items (Protected-by cart_id)
+
+Delete cart_items by cart_items_id
 
 ### Orders
 
-Get all orders: GET /orders/ (Protected)
+Get all orders: GET /orders/ (Protected-by user_id)
+Get order_items :GET/orders/{order_id}/items
+Create order: POST /orders/create (Protected-by user_id)
 
-Create order: POST /orders/ (Protected)
+### Admins
+GET admins (Protected-by admin)
+POST admin (Protected- by admin)
 
 ## Dependencies
 fastapi==0.115.2
@@ -108,3 +120,8 @@ python-jose[cryptography] #new for auth
 passlib[pbkdf2_sha256]
 python-multipart
 
+### Additionals(Admin)
+
+First register user then create first admin by boostrap(remove afterward) or by removing the protected(get_current_admin) from the Post_admin
+
+Then create the second admin by create admin post  

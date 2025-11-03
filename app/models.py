@@ -48,6 +48,7 @@ class Product(Base):
 
     category = relationship("Category", back_populates="products")
     cart_items = relationship("CartItem", back_populates="product")
+    order_items = relationship("OrderItem", back_populates="product") # NEW: Add relationship to OrderItem
 
 
 class Cart(Base):
@@ -59,6 +60,7 @@ class Cart(Base):
 
     user = relationship("User", back_populates="cart")
     cart_items = relationship("CartItem", back_populates="cart")
+    items = relationship("CartItem", back_populates="cart", cascade="all, delete-orphan")
 
 
 class CartItem(Base):
@@ -71,6 +73,8 @@ class CartItem(Base):
 
     cart = relationship("Cart", back_populates="cart_items")
     product = relationship("Product", back_populates="cart_items")
+    cart = relationship("Cart", back_populates="items")
+    product = relationship("Product")
 
 
 class Order(Base):
@@ -82,3 +86,16 @@ class Order(Base):
     status = Column(String, default="pending")
 
     user = relationship("User", back_populates="orders")
+    order_items = relationship("OrderItem", back_populates="order") # NEW: Add relationship to OrderItem
+
+
+class OrderItem(Base):
+    __tablename__ = "order_items"
+    order_item_id = Column(Integer, primary_key=True, index=True)
+    order_id = Column(Integer, ForeignKey("orders.order_id"))
+    product_id = Column(Integer, ForeignKey("products.product_id"))
+    quantity = Column(Integer, default=1)
+    total_amount = Column(Numeric(10, 2)) # Price * Quantity for this item
+
+    order = relationship("Order", back_populates="order_items")
+    product = relationship("Product", back_populates="order_items")
